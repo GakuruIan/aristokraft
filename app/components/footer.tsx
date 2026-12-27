@@ -1,0 +1,66 @@
+import { Mail, MapPin, MessageCircle, Phone } from "lucide";
+import Link from "next/link";
+import Icon from "./lucide-icon";
+import { whatsapp } from "./navigation-links";
+
+export default function Footer() {
+  return (
+    <footer className="mt-auto bg-white bg-linear-to-r from-white to-footer">
+      <div className="text-stone-700 [&_a:hover]:text-primary [&_a:hover]:underline [&_a]:underline-offset-4">
+        <div className="isolate pt-12 md:pt-16 lg:pt-20">
+          <div className="mx-auto grid w-[92%] max-w-6xl gap-9 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
+            <div className="sm:col-span-2 lg:col-span-1">
+              <Link href="/" className="inline-block text-primary font-heading text-2xl leading-8 font-semibold tracking-tight">
+                AristoKraft
+              </Link>
+              <p className="mt-6 max-w-xs leading-7">
+                A privately owned construction company specializing in high-quality building solutions.
+              </p>
+              <p className="mt-6 font-semibold text-primary">Building Excellence, Delivering Trust.</p>
+            </div>
+            <nav aria-labelledby="footer-company">
+              <h2 id="footer-company" className="mb-6 text-xs font-medium tracking-[0.08em] text-primary uppercase lg:mt-2">Company</h2>
+              <ul className="grid gap-3">
+                <li><Link href="/">Home</Link></li>
+                <li><Link href="/about">About Us</Link></li>
+                <li><Link href="/projects">Projects</Link></li>
+              </ul>
+            </nav>
+            <div>
+              <h2 className="mb-6 text-xs font-medium tracking-[0.08em] text-primary uppercase lg:mt-2">Stay In Touch</h2>
+              <address className="flex flex-col items-start gap-3 not-italic [&_svg]:shrink-0 [&_svg]:text-primary">
+                <a href="tel:+254714096160" className="flex items-center gap-3">
+                  <Icon icon={Phone} size={19} />
+                  +254 714 096 160
+                </a>
+                <a href="mailto:footprintholdings2@gmail.com" className="flex items-center gap-3">
+                  <Icon icon={Mail} size={19} />
+                  Email Us
+                </a>
+                <a href={`${whatsapp}?text=Hello%20Footprint%20Aristokraft%20Holdings%20Ltd.%20I%20would%20like%20to%20enquire%20about%20your%20construction%20services.`} className="flex items-center gap-3">
+                  <Icon icon={MessageCircle} size={19} />
+                  WhatsApp
+                </a>
+                <details>
+                  <summary className="flex cursor-pointer list-none items-center gap-3 hover:text-primary hover:underline hover:underline-offset-4 [&::-webkit-details-marker]:hidden">
+                    <Icon icon={MapPin} size={19} />
+                    Office Address
+                  </summary>
+                  <p className="mt-2 max-w-xs">Ruru, Toll Beach Lane, Munyaka Building, 1st Floor, Room No. 12</p>
+                </details>
+              </address>
+            </div>
+          </div>
+          <div className="grid">
+            <div aria-hidden="true" className="pointer-events-none col-start-1 row-start-1 -z-10 flex min-w-0 justify-center self-start overflow-clip font-heading text-[20vw] leading-[0.8] font-medium tracking-tighter whitespace-nowrap text-neutral-400/35 select-none">
+              <span className="translate-y-[12%]">AristoKraft</span>
+            </div>
+            <p className="col-start-1 row-start-1 mx-auto mt-10 w-[92%] max-w-6xl self-start border-t border-stone-400/50 py-6 text-center text-sm text-balance">
+              Copyright © 2026 Footprint Aristokraft Holdings Ltd. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
