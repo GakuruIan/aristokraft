@@ -61,12 +61,12 @@ function Navigation({ pathname }: { pathname: string }) {
         <nav
           id="main-navigation"
           aria-label="Main"
-          className={`${open ? "flex" : "hidden"} flex-col font-medium max-lg:absolute max-lg:top-full max-lg:left-1/2 max-lg:max-h-[calc(100dvh-4rem)] max-lg:w-screen max-lg:-translate-x-1/2 max-lg:overflow-y-auto max-lg:border-t max-lg:border-slate-200 max-lg:bg-white max-lg:px-[4vw] max-lg:py-3 max-lg:text-primary max-lg:shadow-lg lg:flex lg:flex-row lg:items-center lg:gap-6 xl:gap-8`}
+          className={`${open ? "flex" : "hidden"} flex-col font-medium max-lg:gap-3 max-lg:absolute max-lg:top-full max-lg:left-1/2 max-lg:h-[calc(100dvh-100%)] max-lg:w-screen max-lg:-translate-x-1/2 max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:border-t max-lg:border-slate-200 max-lg:bg-white max-lg:px-[4vw] max-lg:py-3 max-lg:text-primary max-lg:shadow-lg lg:flex lg:flex-row lg:items-center lg:gap-6 xl:gap-8`}
         >
           {navigationLinks.map(([label, href]) => (
             <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}
               onClick={() => setOpen(false)}
-              className="py-2.5 tracking-wide decoration-secondary decoration-2 underline-offset-8 hover:underline focus-visible:underline aria-[current=page]:underline">
+              className="py-2.5 max-lg:text-2xl max-lg:font-bold tracking-wide decoration-secondary decoration-2 underline-offset-8 hover:underline focus-visible:underline aria-[current=page]:underline">
               {label}
             </Link>
           ))}

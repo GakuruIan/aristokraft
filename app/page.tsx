@@ -72,7 +72,7 @@ export default function Home() {
         <ActionLink href="/about">About us</ActionLink>
         <ActionLink href="/about#clients" variant="glass">Who we serve</ActionLink>
       </PageBanner>
-      <section aria-label="Project portfolio at a glance" className="bg-surface-soft text-primary">
+      <section aria-label="Project portfolio at a glance" className="bg-surface-soft text-primary max-md:relative max-md:-mt-px">
         <dl className="mx-auto grid w-[92%] max-w-6xl grid-cols-2 gap-y-6 py-4 text-center md:grid-cols-4 md:py-5">
           {stats.map(([label, value]) => (
             <div key={label} className="flex flex-col-reverse justify-end gap-1 border-slate-300 even:border-l md:not-first:border-l">
