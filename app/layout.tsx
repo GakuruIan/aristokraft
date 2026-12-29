@@ -1,20 +1,9 @@
 import type { Metadata } from "next";
-import { DM_Sans, Lexend } from "next/font/google";
+import { dmSans, lexend } from "./fonts";
 import Navbar from "./components/navbar";
+import LoadingCounter from "./components/loading-counter";
 import Footer from "./components/footer";
 import "./globals.css";
-
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  preload: false,
-  subsets: ["latin"],
-});
-
-const lexend = Lexend({
-  variable: "--font-lexend",
-  preload: false,
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "AristoKraft | General Construction in Kenya",
@@ -27,7 +16,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${dmSans.variable} ${lexend.variable} h-full scheme-only-light antialiased`}
     >
-      <body className="flex min-h-full flex-col font-sans text-base [&_h1]:font-heading [&_h2]:font-heading [&_h3]:font-heading [&_h4]:font-heading [&_h5]:font-heading [&_h6]:font-heading">
+      <body className="flex min-h-full flex-col [@media(scripting:enabled)]:has-[.loading-screen]:overflow-hidden has-[#route-pending]:[&>header]:hidden has-[#route-pending]:[&>footer]:hidden font-sans text-base [&_h1]:font-heading [&_h2]:font-heading [&_h3]:font-heading [&_h4]:font-heading [&_h5]:font-heading [&_h6]:font-heading">
+        <LoadingCounter />
         <Navbar />
         {children}
         <Footer />

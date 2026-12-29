@@ -37,7 +37,7 @@ export default function NavbarSurface({ children, bannerId }: { children: React.
   return (
     <header
       ref={header}
-      className={`sticky top-0 z-20 border-b ${bannerId ? "-mb-[calc(4rem+1px)]" : ""} ${appearance[bannerId ? surface : "white"]}`}
+      className={`sticky top-0 z-20 border-b [body:has(#page-error)_&]:mb-0 [body:has(#page-error)_&]:bg-white [body:has(#page-error)_&]:text-primary ${bannerId ? "-mb-[calc(4rem+1px)]" : ""} ${appearance[bannerId ? surface : "white"]}`}
     >
       {children}
     </header>
