@@ -15,6 +15,7 @@ import ProjectCard from "./components/project-card";
 import { featuredProjects, projects } from "./projects/data";
 import Icon from "./components/lucide-icon";
 import FaqSection from "./components/faq-section";
+import Testimonials from "./components/testimonials";
 import { services } from "./services/data";
 
 const stats = [
@@ -227,6 +228,7 @@ export default function Home() {
           </ul>
         </div>
       </section>
+      <Testimonials />
       <div className="mx-auto w-[92%] max-w-6xl py-14 lg:py-20">
         <FaqSection />
       </div>
