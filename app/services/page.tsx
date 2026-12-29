@@ -9,14 +9,14 @@ import { sectionHeading } from "../components/typography";
 import { services } from "./data";
 import { Capabilities, ConstructionProcess, EngagementOptions, WorkingTogether } from "./sections";
 
-const title = "Construction & Interior Fit-Out Services in Kenya | AristoKraft";
+const title = "Construction & Interior Fit-Out Services in Kenya | Footprint";
 const description =
-  "Explore building construction, interior fit-outs, site supervision and specialised subcontracting in Kenya. See what to share for a quote from AristoKraft.";
+  "Explore building construction, interior fit-outs, site supervision and specialised subcontracting in Kenya. See what to share for a quote from Footprint.";
 
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description, type: "website", siteName: "AristoKraft", locale: "en_KE" },
+  openGraph: { title, description, type: "website", siteName: "Footprint", locale: "en_KE" },
   twitter: { card: "summary", title, description },
 };
 

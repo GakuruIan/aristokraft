@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 const field = "mt-2 block w-full rounded-lg border border-primary/45 bg-white px-4 py-3 font-normal text-primary placeholder:text-neutral-500 focus:outline-2 focus:outline-primary";
@@ -18,7 +19,7 @@ export default function QuoteDraft({ services, email, whatsapp }: QuoteDraftProp
   function openDraft(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const message = encodeURIComponent([
-      "Hello AristoKraft, I’d like a quote for my project.",
+      "Hello Footprint, I’d like a quote for my project.",
       "",
       `Site location: ${location.trim()}`,
       `Service: ${service}`,
@@ -31,7 +32,7 @@ export default function QuoteDraft({ services, email, whatsapp }: QuoteDraftProp
   }
 
   return (
-    <form id="quote" aria-labelledby="quote-heading" onSubmit={openDraft}
+    <form id="quote" aria-labelledby="quote-heading" aria-describedby="quote-privacy" onSubmit={openDraft}
       className="grid min-w-0 scroll-mt-20 gap-5 rounded-2xl bg-surface-soft p-5 sm:p-8 lg:p-10">
       <h2 id="quote-heading" className="text-2xl font-medium tracking-tight sm:text-3xl">Request a quote</h2>
       <label className="font-medium">
@@ -57,6 +58,11 @@ export default function QuoteDraft({ services, email, whatsapp }: QuoteDraftProp
           }}
           placeholder="Describe the work, the approximate size and when you’d like to start." />
       </label>
+      <p id="quote-privacy" className="text-sm leading-6">
+        Review your draft in email or WhatsApp before sending. Opening WhatsApp shares the draft with WhatsApp through a link.
+        Leave out ID numbers, bank details and access codes.{" "}
+        <Link href="/privacy" className="font-medium underline underline-offset-4">Privacy policy</Link>
+      </p>
       <div className="flex flex-wrap gap-3">
         <button type="submit" value="whatsapp" className="min-h-12 cursor-pointer rounded-full bg-primary px-6 py-3 font-semibold text-white hover:brightness-125 focus-visible:outline-offset-4 max-sm:w-full">
           Send on WhatsApp
@@ -65,7 +71,6 @@ export default function QuoteDraft({ services, email, whatsapp }: QuoteDraftProp
           Send by email
         </button>
       </div>
-      <p className="text-sm leading-6">Review your message, attach any files and send it in your chosen app.</p>
     </form>
   );
 }

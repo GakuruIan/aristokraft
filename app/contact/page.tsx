@@ -7,14 +7,14 @@ import { services } from "../services/data";
 import { whatsapp } from "../components/navigation-links";
 import QuoteDraft from "./quote-draft";
 
-const title = "Contact AristoKraft | Request a Construction Quote in Kenya";
+const title = "Contact Footprint | Request a Construction Quote in Kenya";
 const description =
-  "Contact AristoKraft by phone, email or WhatsApp for a construction quote in Kenya. Discuss a new build, renovation, interior fit-out or site supervision.";
+  "Contact Footprint by phone, email or WhatsApp for a construction quote in Kenya. Discuss a new build, renovation, interior fit-out or site supervision.";
 
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description, type: "website", siteName: "AristoKraft", locale: "en_KE" },
+  openGraph: { title, description, type: "website", siteName: "Footprint", locale: "en_KE" },
   twitter: { card: "summary", title, description },
 };
 
@@ -30,7 +30,7 @@ export default function Contact() {
         image="/masonry-wall-quality-inspection.webp"
         imageAlt="Site inspector using a spirit level to check the alignment of a masonry wall"
         heading="Contact"
-        highlight="AristoKraft"
+        highlight="Footprint"
         edgeColor="bg-white"
         introduction="Planning a new build or a renovation in Kenya? Tell us where your site is and what you’d like to build or change."
       >
@@ -50,7 +50,7 @@ export default function Contact() {
                 title="Map of Munyaka Building, Toll Beach Lane, Ruiru"
                 src={`https://www.google.com/maps?q=${office}&output=embed`}
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                referrerPolicy="no-referrer"
                 className="aspect-[3/2] min-h-56 w-full rounded-2xl border-0 bg-primary/10 sm:max-h-80"
               />
               <h3 className="mt-5 font-semibold">Our office</h3>

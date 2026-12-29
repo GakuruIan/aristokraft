@@ -86,7 +86,7 @@ export default function Home() {
         heading="Construction for"
         highlight="a growing Kenya."
         edgeColor="bg-surface-soft"
-        introduction="AristoKraft builds for homeowners, developers, businesses and the public sector in Kenya."
+        introduction="Footprint builds and renovates homes, offices and commercial spaces. We also manage projects and supervise work on site."
       >
         <ActionLink href="/about">About us</ActionLink>
         <ActionLink href="/about#clients" variant="glass">
@@ -117,7 +117,7 @@ export default function Home() {
       >
         <div>
           <h2 id="about-heading" className={sectionHeading}>
-            About Footprint Aristokraft
+            About Footprint
           </h2>
           <p className="mt-5 leading-8 text-neutral-700">
             Footprint Aristokraft Holdings Ltd is a privately owned construction

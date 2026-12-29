@@ -3,11 +3,11 @@
 import { useState } from "react";
 import ProjectCard from "../components/project-card";
 import { sectionHeading } from "../components/typography";
-import type { FeaturedProject } from "./data";
+import type { ProjectSummary } from "./data";
 
 const regionKey = (name: string) => name.trim().replace(/\s+/g, " ").toLowerCase();
 
-export default function ProjectGallery({ projects }: { projects: FeaturedProject[] }) {
+export default function ProjectGallery({ projects }: { projects: ProjectSummary[] }) {
   const [selected, setSelected] = useState("");
   const regions = new Map<string, string>();
   for (const { location } of projects) {

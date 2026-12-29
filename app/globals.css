@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --brand-primary: #103735;
+  --brand-primary: #133D5F;
   --brand-secondary: #FEE477;
   --background: #ffffff;
   --foreground: #171717;
@@ -10,8 +10,8 @@
 @theme inline {
   --color-primary: var(--brand-primary);
   --color-banner-overlay: var(--brand-primary);
-  --color-footer: #e2f4ea;
-  --color-surface-soft: #f2f7f5;
+  --color-footer: #E2EFF9;
+  --color-surface-soft: #F2F6FA;
   --color-secondary: var(--brand-secondary);
   --font-sans: var(--font-dm-sans);
   --font-heading: var(--font-lexend);

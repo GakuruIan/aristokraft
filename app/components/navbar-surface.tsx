@@ -8,17 +8,20 @@ export default function NavbarSurface({ children, bannerId }: { children: React.
 
   useLayoutEffect(() => {
     const bar = header.current;
-    const banner = bannerId && document.getElementById(bannerId);
-    if (!bar || !banner) return;
+    if (!bar || !bannerId) return;
 
     const update = () => {
+      // Project banners can mount after the route loading screen.
+      const banner = document.getElementById(bannerId);
+      if (!banner) return;
       const pastBanner = banner.getBoundingClientRect().bottom <= bar.getBoundingClientRect().bottom;
       setSurface(pastBanner ? "frosted" : window.scrollY > 0 ? "glass" : "clear");
     };
 
     update();
     const observer = new ResizeObserver(update);
-    observer.observe(banner);
+    const banner = document.getElementById(bannerId);
+    if (banner) observer.observe(banner);
     observer.observe(bar);
     window.addEventListener("scroll", update, { passive: true });
     return () => {
@@ -37,6 +40,7 @@ export default function NavbarSurface({ children, bannerId }: { children: React.
   return (
     <header
       ref={header}
+      data-over-banner={!!bannerId && surface !== "frosted"}
       className={`sticky top-0 z-20 border-b [body:has(#page-error)_&]:mb-0 [body:has(#page-error)_&]:bg-white [body:has(#page-error)_&]:text-primary ${bannerId ? "-mb-[calc(4rem+1px)]" : ""} ${appearance[bannerId ? surface : "white"]}`}
     >
       {children}

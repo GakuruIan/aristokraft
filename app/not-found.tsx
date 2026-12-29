@@ -2,7 +2,7 @@ import Image from "next/image";
 import ActionLink from "./components/action-link";
 import ErrorPage from "./components/error-page";
 
-export const metadata = { title: "Page not found | AristoKraft" };
+export const metadata = { title: "Page not found | Footprint" };
 
 export default function NotFound() {
   return (

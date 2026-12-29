@@ -8,14 +8,14 @@ import PageBanner from "../components/page-banner";
 import ProjectCta from "../components/project-cta";
 import { sectionHeading } from "../components/typography";
 
-const title = "About AristoKraft | Construction Company in Kenya";
+const title = "About Footprint | Construction Company in Kenya";
 const description =
   "Meet the team at Footprint Aristokraft Holdings Ltd and see how we plan and supervise building projects, renovations and interior fit-outs in Kenya.";
 
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description, type: "website", siteName: "AristoKraft", locale: "en_KE" },
+  openGraph: { title, description, type: "website", siteName: "Footprint", locale: "en_KE" },
   twitter: { card: "summary", title, description },
 };
 
@@ -89,7 +89,7 @@ export default function About() {
         image="/construction-team-reviewing-blueprints.webp"
         imageAlt="Two construction supervisors reviewing blueprints inside an unfinished building"
         heading="About"
-        highlight="AristoKraft"
+        highlight="Footprint"
         edgeColor="bg-white"
         introduction="We’re a privately owned construction company in Kenya. We build and refurbish homes, workplaces and community spaces."
       >
@@ -119,7 +119,7 @@ export default function About() {
           <h2 id="story-heading" className={sectionHeading}>Building around the way you live</h2>
           <div className="mt-5 space-y-4 leading-7 text-neutral-700">
             <p>Think about the busiest room in your home. It might be where the children do their homework, friends drop in for tea and everyone gathers at the end of the day.</p>
-            <p>In Ruiru, our team fitted out a living room with a recessed feature wall and parquet flooring. The finished room is part of our story at AristoKraft. What happens in it every day is part of yours.</p>
+            <p>In Ruiru, our team fitted out a living room with a recessed feature wall and parquet flooring. The finished room is part of our story at Footprint. What happens in it every day is part of yours.</p>
             <p>That’s why we start by asking how you’ll use the space. Then we walk through the layout, materials and costs with you, so you know what to expect before work begins.</p>
           </div>
           <ActionLink href="/contact" className="mt-7">Discuss your project</ActionLink>

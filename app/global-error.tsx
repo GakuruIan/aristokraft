@@ -11,7 +11,7 @@ export default function GlobalError({ retry }: { retry: () => void }) {
   return (
     <html lang="en" className={`${dmSans.variable} ${lexend.variable} scheme-only-light antialiased`}>
       <head>
-        <title>Site unavailable | AristoKraft</title>
+        <title>Site unavailable | Footprint</title>
       </head>
       <body className="grid min-h-dvh content-center font-sans text-base [&_h1]:font-heading">
         <ErrorPage

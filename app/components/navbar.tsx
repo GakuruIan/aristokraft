@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Menu, X } from "lucide";
 import Icon from "./lucide-icon";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ActionLink from "./action-link";
@@ -15,12 +16,13 @@ const bannerIds: Record<string, string | undefined> = {
   "/services": "services-banner",
   "/projects": "projects-banner",
   "/contact": "contact-banner",
+  "/privacy": "privacy-banner",
 };
 
 export default function Navbar() {
   const pathname = usePathname();
   return (
-    <NavbarSurface bannerId={bannerIds[pathname]}>
+    <NavbarSurface bannerId={pathname.startsWith("/projects/") ? "project-banner" : bannerIds[pathname]}>
       <Navigation key={pathname} pathname={pathname} />
     </NavbarSurface>
   );
@@ -43,9 +45,17 @@ function Navigation({ pathname }: { pathname: string }) {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
     >
-      <div className="relative mx-auto flex w-[92%] max-w-6xl items-center justify-between py-2.5">
-        <Link href="/" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center font-heading text-base font-bold tracking-tight sm:text-lg">
-          AristoKraft
+      <div className="relative mx-auto flex w-[92%] max-w-6xl items-center justify-between py-1">
+        <Link href="/" onClick={() => setOpen(false)} className="inline-flex items-center">
+          <Image
+            src="/footprint-aristokraft-logo.webp"
+            alt="Footprint Aristokraft Holdings Ltd — Home"
+            width={546}
+            height={354}
+            loading="eager"
+            unoptimized
+            className={`h-14 w-auto [header[data-over-banner=true]_&]:brightness-0 [header[data-over-banner=true]_&]:invert [body:has(#page-error)_&]:filter-none ${open ? "max-lg:filter-none!" : ""}`}
+          />
         </Link>
         <button
           ref={toggle}

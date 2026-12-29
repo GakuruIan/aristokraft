@@ -67,7 +67,7 @@ export function EngagementOptions() {
 const stages = [
   { name: "First conversation", icon: MessagesSquare, style: "bg-primary/7 lg:mt-28", detail: "Tell us where you’re building, how you’ll use the space and what you plan to spend." },
   { name: "Site assessment", icon: Ruler, style: "bg-primary/17 lg:mt-21", detail: "We review site access, measurements and any drawings you have." },
-  { name: "Scope and quote", icon: FileText, style: "bg-teal-900 text-white lg:mt-14", detail: "We set out the work and costs so you can review what’s included before you agree." },
+  { name: "Scope and quote", icon: FileText, style: "bg-primary/80 text-white lg:mt-14", detail: "We set out the work and costs so you can review what’s included before you agree." },
   { name: "Construction", icon: HardHat, style: "bg-primary text-white lg:mt-7", detail: "We schedule trades and deliveries, carry out the work and check progress against the plans." },
   { name: "Handover", icon: KeyRound, style: "bg-secondary", detail: "We walk through the finished space with you and agree on any items that still need attention." },
 ];
@@ -113,7 +113,7 @@ export function WorkingTogether() {
             fill sizes="(min-width: 1280px) 495px, (min-width: 1024px) 40vw, 92vw" className="object-cover" />
         </div>
         <div>
-          <h2 id="reasons-heading" className={sectionHeading}>Why work with AristoKraft?</h2>
+          <h2 id="reasons-heading" className={sectionHeading}>Why work with Footprint?</h2>
           <ul className="mt-7 grid gap-5">
             {reasons.map(([name, detail]) => (
               <li key={name} className="flex items-start gap-4">

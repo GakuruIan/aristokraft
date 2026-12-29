@@ -44,17 +44,15 @@ export default function LoadingCounter() {
   const scaleX = useTransform(progress, [0, 100], [0, 1]);
   const percentage = useTransform(progress, (value) => Math.floor(value));
   const reduceMotion = useReducedMotion();
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
 
   useLayoutEffect(() => {
-    // The root layout mounts once per document, even on a pre-rendered route.
-    let opening = !reduceMotion;
-    let pending: boolean | undefined;
+    let pending = false;
     // Streamed fallbacks can disappear before React hydrates them.
     // Watch the marker from the persistent layout so the final roll can finish.
     function sync() {
       const marker = document.getElementById("route-pending");
-      const loading = opening || (!!marker && !marker.closest("[hidden]"));
+      const loading = !!marker && !marker.closest("[hidden]");
       if (pending === loading) return;
       pending = loading;
       progress.stop();
@@ -68,9 +66,9 @@ export default function LoadingCounter() {
         if (reduceMotion) {
           animate(progress, 96, { duration: 6, ease: "easeOut" });
         } else {
-          animate(progress, opening ? [0, 9, 10, 60, 90, 96] : [0, 9, 10, 64, 88, 96], {
+          animate(progress, [0, 9, 10, 64, 88, 96], {
             duration: 6,
-            times: opening ? [0, 0.04, 0.06, 0.16, 0.25, 1] : [0, 0.05, 0.07, 0.32, 0.64, 1],
+            times: [0, 0.05, 0.07, 0.32, 0.64, 1],
             ease: "linear",
           });
         }
@@ -92,16 +90,10 @@ export default function LoadingCounter() {
       }
     }
 
-    // Keep the first count visible on fast loads. A pending route can extend it.
-    const intro = window.setTimeout(() => {
-      opening = false;
-      sync();
-    }, 1500);
     const observer = new MutationObserver(sync);
     observer.observe(document.body, { childList: true, subtree: true });
     sync();
     return () => {
-      window.clearTimeout(intro);
       observer.disconnect();
       progress.stop();
       y.stop();
@@ -119,7 +111,7 @@ export default function LoadingCounter() {
       className="loading-screen [@media(scripting:none)]:hidden fixed inset-0 z-[100] grid h-screen place-items-center bg-white font-heading text-primary supports-[height:100dvh]:h-dvh"
     >
       <div aria-hidden="true" className="flex overflow-hidden pr-[0.06em] text-[min(12vw,15svh,7rem)] leading-tight font-bold tracking-[-0.06em] motion-reduce:hidden">
-        {Array.from("AristoKraft", (letter, index) => (
+        {Array.from("Footprint", (letter, index) => (
           <Letter key={index} letter={letter} index={index} progress={progress} />
         ))}
       </div>

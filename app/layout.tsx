@@ -6,8 +6,8 @@ import Footer from "./components/footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AristoKraft | General Construction in Kenya",
-  description: "Plan a construction project in Kenya with AristoKraft’s project checklist and answers about drawings, site visits and quotes.",
+  title: "Footprint | General Construction in Kenya",
+  description: "Plan a construction project in Kenya with Footprint’s project checklist and answers about drawings, site visits and quotes.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
