@@ -29,7 +29,7 @@ export default function TestimonialTrack({ children }: { children: ReactNode }) 
   }, []);
 
   return (
-    <div ref={viewport} tabIndex={overflow ? 0 : undefined} role="group" aria-label="Client testimonials"
+    <div ref={viewport} tabIndex={overflow ? 0 : undefined} role="group" aria-labelledby="testimonials-heading"
       className="@container mt-9 overflow-x-auto [scrollbar-width:none] focus-visible:outline-offset-4"
       onPointerEnter={event => setHovered(event.pointerType === "mouse")} onPointerLeave={() => setHovered(false)}
       onFocus={event => setFocused(event.currentTarget.matches(":focus-visible"))}

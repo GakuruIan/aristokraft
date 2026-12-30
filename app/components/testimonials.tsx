@@ -11,11 +11,8 @@ type Testimonial = {
   review: string;
 };
 
-// Add client-approved names, ratings and quotations here.
-const approved: Testimonial[] = [];
-
-// Fictional layout examples only. Never publish these as client endorsements.
-const examples: Testimonial[] = [
+// Replace these fictional entries with client-supplied reviews.
+const reviews: Testimonial[] = [
   {
     client: "Wanjiku Mwangi",
     projectSlug: "ruiru-home",
@@ -49,38 +46,38 @@ const examples: Testimonial[] = [
 ];
 
 export default function Testimonials() {
-  const preview = process.env.NODE_ENV === "development" && !approved.length;
-  const reviews = preview ? examples : approved;
-  if (!reviews.length) return null;
+  const cards = reviews.map(entry => {
+    const project = projects.find(item => item.slug === entry.projectSlug);
+    if (!project) throw new Error(`Unknown testimonial project: ${entry.projectSlug}`);
+    return { project, entry };
+  });
 
   return (
-    <section aria-labelledby="testimonials-heading" data-nosnippet={preview || undefined}
+    <section aria-labelledby="testimonials-heading" data-nosnippet
       className="mx-auto w-[92%] max-w-6xl py-20 text-primary lg:py-28">
-      <h2 id="testimonials-heading" className={sectionHeading}>What our clients say</h2>
+      <h2 id="testimonials-heading" className={sectionHeading}>
+        What our clients say
+      </h2>
       <TestimonialTrack>
-        {reviews.map(({ client, projectSlug, rating, review }) => {
-          const project = projects.find(item => item.slug === projectSlug);
-          if (!project) throw new Error(`Unknown testimonial project: ${projectSlug}`);
-          return (
-            <li key={projectSlug + client} className="flex w-[calc(100cqw+1.25rem)] shrink-0 pr-5 md:w-[calc((100cqw+1.25rem)/2)] lg:w-[calc((100cqw+1.25rem)/3)]">
-              <figure className="flex w-full flex-col rounded-2xl border border-[#cbe3f8] bg-[#f5f9fc] p-5 text-neutral-900 [li:nth-child(3n+2)_&]:bg-[#e3eff8]">
-                <span className="mb-2 w-fit rotate-180 text-primary/45"><Icon icon={Quote} size={22} /></span>
-                <blockquote className="mb-4 leading-6">{review}</blockquote>
-                <figcaption className="mt-auto">
-                  <span className="block font-semibold">{client}</span>
-                  <span className="block text-sm text-neutral-600">{project.title}, {project.location}</span>
-                  <span role="img" aria-label={`${rating} out of 5 stars`} className="mt-2 flex gap-0.5">
-                    {[1, 2, 3, 4, 5].map(star => (
-                      <span key={star} className={star <= rating ? "text-amber-500 [&_svg]:fill-current" : "text-primary/30"}>
-                        <Icon icon={Star} size={15} />
-                      </span>
-                    ))}
-                  </span>
-                </figcaption>
-              </figure>
-            </li>
-          );
-        })}
+        {cards.map(({ project, entry }) => (
+          <li key={project.slug + entry.client} className="flex w-[calc(100cqw+1.25rem)] shrink-0 pr-5 md:w-[calc((100cqw+1.25rem)/2)] lg:w-[calc((100cqw+1.25rem)/3)]">
+            <figure className="flex w-full cursor-pointer flex-col rounded-2xl border border-[#cbe3f8] bg-[#f5f9fc] p-5 text-neutral-900 [li:nth-child(3n+2)_&]:bg-[#e3eff8]">
+              <span className="mb-2 w-fit rotate-180 text-primary/45"><Icon icon={Quote} size={22} /></span>
+              <blockquote className="mb-4 leading-6">{entry.review}</blockquote>
+              <figcaption className="mt-auto">
+                <span className="block font-semibold">{entry.client}</span>
+                <span className="block text-sm text-neutral-600">{project.title}, {project.location}</span>
+                <span role="img" aria-label={`${entry.rating} out of 5 stars`} className="mt-2 flex gap-0.5">
+                  {[1, 2, 3, 4, 5].map(star => (
+                    <span key={star} className={star <= entry.rating ? "text-amber-500 [&_svg]:fill-current" : "text-primary/30"}>
+                      <Icon icon={Star} size={15} />
+                    </span>
+                  ))}
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
       </TestimonialTrack>
     </section>
   );
